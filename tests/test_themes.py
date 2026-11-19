@@ -197,6 +197,23 @@ def test_t3_theme_is_a_complete_export(palette: Palette, files: dict[str, str]):
     assert len(theme["colors"]) == 61  # every role of T3's theme editor
 
 
+def test_t3_look_theme_adds_css_and_one_surface(palette: Palette, files: dict[str, str]):
+    theme = json.loads(files["t3code/dracula-nocturne.json"])
+    look = json.loads(files["t3code/dracula-nocturne-look.json"])
+    changed = {role for role in theme["colors"] if look["colors"][role] != theme["colors"][role]}
+    assert changed == {"sidebar", "sidebarBorder", "sidebarControlSurface"}
+    assert look["colors"]["sidebar"] == look["colors"]["sidebarBorder"] == palette["ui.canvas"].hex
+    css = look["css"]
+    assert "{{" not in css
+    assert len(css) <= 100_000  # T3's limit
+    # T3 drops anything that could load a file, and any value with a backslash
+    assert "url(" not in css
+    assert "@import" not in css
+    assert "\\" not in css
+    assert css.count("{") == css.count("}")
+    assert f"--nocturne-purple-rgb: {palette.format('purple', 'rgb')};" in css
+
+
 def test_zen_user_js_sets_the_colours(palette: Palette, files: dict[str, str]):
     prefs = dict(re.findall(r'user_pref\("([^"]+)",\s*(.+?)\);', files["zen/user.js"]))
     assert prefs["zen.theme.accent-color"] == f'"{palette["purple"].hex}"'
