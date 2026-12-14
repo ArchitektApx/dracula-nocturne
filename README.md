@@ -29,7 +29,7 @@ You'll need [uv](https://docs.astral.sh/uv/) (it brings Python 3.12+) and a [Ner
 | Level | What it adds |
 | :-- | :-- |
 | `theme` | Colours only. |
-| `look` *(default)* | Adds window settings: the terminals become see-through with blur (Ghostty and kitty also get a cursor trail and no title bar), and AeroSpace gets gaps. |
+| `look` *(default)* | Adds window settings: the terminals become see-through with blur (Ghostty and kitty also lose the title bar, and kitty gets a cursor trail; Ghostty's is opt-in, see Notes), and AeroSpace gets gaps. |
 | `full` | Adds complete setups: LazyVim, a full Powerlevel10k prompt, Zen's mods and the Nerd Font. |
 
 Each level includes the ones before it, and installing a lower level removes the extras again. If a file of yours is in the way, install leaves it alone; `--force` moves it aside. `nocturne install --undo` removes everything, and `nocturne doctor` shows what is installed where. Config folders are found the same way each app finds them: through `$XDG_CONFIG_HOME`, the app's own variables (`KITTY_CONFIG_DIRECTORY`, `NVIM_APPNAME`, `YAZI_CONFIG_HOME`, `EZA_CONFIG_DIR`, `T3CODE_HOME` and so on) and `%APPDATA%` on Windows.
@@ -40,7 +40,7 @@ Each level includes the ones before it, and installing a lower level removes the
 
 | | theme | look | full |
 | :-- | :-: | :-: | :-: |
-| **[Ghostty](https://ghostty.org)**<br><sub>macOS · Linux</sub> | <img src="assets/apps/ghostty-theme.png" width="250" alt="Ghostty with the colours"><br><sub>the colours</sub> | <img src="assets/apps/ghostty-look.png" width="250" alt="Ghostty see-through over a wallpaper"><br><sub>blur, cursor trail, no title bar</sub> | <img src="assets/apps/ghostty-full.png" width="250" alt="Ghostty with tmux and the prompt"><br><sub>MesloLGS Nerd Font</sub> |
+| **[Ghostty](https://ghostty.org)**<br><sub>macOS · Linux</sub> | <img src="assets/apps/ghostty-theme.png" width="250" alt="Ghostty with the colours"><br><sub>the colours</sub> | <img src="assets/apps/ghostty-look.png" width="250" alt="Ghostty see-through over a wallpaper"><br><sub>blur, no title bar, opt-in cursor trail</sub> | <img src="assets/apps/ghostty-full.png" width="250" alt="Ghostty with tmux and the prompt"><br><sub>MesloLGS Nerd Font</sub> |
 | **[kitty](https://sw.kovidgoyal.net/kitty)**<br><sub>macOS · Linux</sub> | <img src="assets/apps/kitty-theme.png" width="250" alt="kitty with the colours"><br><sub>colours, tabs, split borders</sub> | <img src="assets/apps/kitty-look.png" width="250" alt="kitty see-through over a wallpaper"><br><sub>blur, cursor trail, powerline tabs</sub> | <img src="assets/apps/kitty-full.png" width="250" alt="kitty with tmux and the prompt"><br><sub>MesloLGS Nerd Font</sub> |
 | **[Windows Terminal](https://github.com/microsoft/terminal)**<br><sub>Windows</sub> | <sub>the colours, on the PowerShell, Command Prompt and Git Bash profiles</sub> | <sub>acrylic see-through, block cursor, padding</sub> | <sub>MesloLGS Nerd Font</sub> |
 | **[tmux](https://github.com/tmux/tmux)** 3.3+<br><sub>macOS · Linux</sub> | <img src="assets/apps/tmux-theme.png" width="250" alt="tmux tab bar"><br><sub>pill tabs, prefix badge, popups</sub> | | |
@@ -87,6 +87,18 @@ Each level includes the ones before it, and installing a lower level removes the
 [nekofetch](https://github.com/ArchitektApx/nekofetch) is fastfetch with catgirls, in the same colours. It opens every new shell with your system info, the weather and a cat.
 
 ## Notes
+
+<details>
+<summary><b>Ghostty</b>: the cursor trail is opt-in</summary>
+
+The trail is a custom shader, and Ghostty runs custom shaders on every frame while its window has focus, even when nothing moves. That costs about 1 W (measured on an M2 Pro), so the `look` level leaves it out. To turn it on, add this to your Ghostty config below the `config-file` line for `look.ghostty`:
+
+```
+config-file = ?~/.config/dracula-nocturne/ghostty/cursor-trail.ghostty
+```
+
+`custom-shader-animation = false` would stop the per-frame cost, but the trail would stop moving with it. kitty's trail is built in and only draws while the cursor moves, so kitty keeps it at `look`.
+</details>
 
 <details>
 <summary><b>Neovim</b>: no plugin manager needed</summary>

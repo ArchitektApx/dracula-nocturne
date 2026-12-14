@@ -1,0 +1,6 @@
+# Dracula Nocturne for Ghostty, the cursor trail. Generated from palette.toml by `nocturne build`: edit that, not this.
+
+# Opt-in, costs about 1 W while Ghostty has focus: the shader runs on every frame.
+# To use it, add to your Ghostty config after the look's config-file line:
+#   config-file = ?<this file>
+custom-shader = shaders/cursor_trail.glsl
