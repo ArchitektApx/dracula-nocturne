@@ -96,6 +96,7 @@ SCENES: list[Scene] = [
     Scene("vscode", T, Frame("placeholder")),
     Scene("cursor", T, Frame("placeholder")),
     Scene("t3code", T, Frame("placeholder")),
+    Scene("t3code", L, Frame("placeholder")),  # two shots by hand, merged, private details replaced
     Scene("zen", F, Frame("placeholder")),
     Scene("borders", T, Frame("placeholder")),
 ]  # fmt: skip

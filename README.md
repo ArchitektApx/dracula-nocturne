@@ -29,7 +29,7 @@ You'll need [uv](https://docs.astral.sh/uv/) (it brings Python 3.12+) and a [Ner
 | Level | What it adds |
 | :-- | :-- |
 | `theme` | Colours only. |
-| `look` *(default)* | Adds window settings: the terminals become see-through with blur (Ghostty and kitty also lose the title bar, and kitty gets a cursor trail; Ghostty's is opt-in, see Notes), and AeroSpace gets gaps. |
+| `look` *(default)* | Adds window settings: the terminals become see-through with blur (Ghostty and kitty also lose the title bar, and kitty gets a cursor trail; Ghostty's is opt-in, see Notes), AeroSpace gets gaps, and T3 Code gets a second theme with CSS. |
 | `full` | Adds complete setups: LazyVim, a full Powerlevel10k prompt, Zen's mods and the Nerd Font. |
 
 Each level includes the ones before it, and installing a lower level removes the extras again. If a file of yours is in the way, install leaves it alone; `--force` moves it aside. `nocturne install --undo` removes everything, and `nocturne doctor` shows what is installed where. Config folders are found the same way each app finds them: through `$XDG_CONFIG_HOME`, the app's own variables (`KITTY_CONFIG_DIRECTORY`, `NVIM_APPNAME`, `YAZI_CONFIG_HOME`, `EZA_CONFIG_DIR`, `T3CODE_HOME` and so on) and `%APPDATA%` on Windows.
@@ -61,7 +61,7 @@ Each level includes the ones before it, and installing a lower level removes the
 | **[Neovim](https://neovim.io)** | <img src="assets/apps/nvim-theme.png" width="380" alt="Neovim with a see-through float"><br><sub>Pierre Dark code, see-through menus</sub> | <img src="assets/apps/nvim-full.png" width="380" alt="the LazyVim dashboard, see-through"><br><sub>LazyVim with it</sub> |
 | **[VS Code](https://code.visualstudio.com)** | <img src="assets/apps/vscode-theme.png" width="380" alt="VS Code"><br><sub>window chrome and Pierre Dark code</sub> | |
 | **[Cursor](https://cursor.com)** | <img src="assets/apps/cursor-theme.png" width="380" alt="Cursor"><br><sub>the VS Code theme</sub> | |
-| **[T3 Code](https://github.com/pingdotgg/t3code)** | <img src="assets/apps/t3code-theme.png" width="380" alt="T3 Code"><br><sub>every role of its theme editor</sub> | |
+| **[T3 Code](https://github.com/pingdotgg/t3code)** | <img src="assets/apps/t3code-theme.png" width="380" alt="T3 Code"><br><sub>every role of its theme editor</sub> | <img src="assets/apps/t3code-look.png" width="380" alt="T3 Code with the look theme: the sidebar and chat as one surface, a rail with a glowing node on the open thread"><br><sub>a second theme with CSS: sidebar and chat as one surface, a rail down the threads, purple glass popups (needs T3 Code 0.1.10 or later)</sub> |
 
 ### Tools
 
@@ -156,7 +156,7 @@ See-through works as is on macOS and on Windows 11 22H2 or newer. Linux needs Tr
 <details>
 <summary><b>VS Code, Cursor, T3 Code</b></summary>
 
-`install` packs the theme into an extension and installs it with `code` or `cursor`; pick it under **Preferences: Color Theme**. T3 Code won't read a link, so it gets a copy; run `install` again after changing the palette, then pick it in **Settings → Appearance** or with `t3 theme set dracula-nocturne`.
+`install` packs the theme into an extension and installs it with `code` or `cursor`; pick it under **Preferences: Color Theme**. T3 Code won't read a link, so it gets a copy; run `install` again after changing the palette, then pick it in **Settings → Appearance** or with `t3 theme set dracula-nocturne`. At the `look` level it also gets **Dracula Nocturne Look** (`t3 theme set dracula-nocturne-look`), the same colours with theme CSS on top, for T3 Code 0.1.10 or later.
 </details>
 
 <details>

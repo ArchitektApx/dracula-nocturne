@@ -1,0 +1,274 @@
+/* Dracula Nocturne for T3 Code: the theme CSS of the look level. Generated from palette.toml by
+ * `nocturne build`: edit src/nocturne/apps/t3code/theme.css, not this.
+ *
+ * T3 adds theme CSS as an unlayered sheet after its own styles, and its Tailwind styles sit in
+ * cascade layers, so plain rules here win without !important. Two places need more: the
+ * sidebar border, which T3 sets in unlayered rules of its own (matched in specificity below),
+ * and the usage bars, whose colors T3 sets inline.
+ *
+ * Selectors marked [stable] are on T3's list of hooks that a test keeps in place (checked
+ * against T3 Code 0.1.16 and nightly 0.1.17). The others rely on markup or class names and may
+ * need updating when T3 changes; when one stops matching, its rule does nothing and T3's own
+ * look shows there. Scrollbars go through T3's variables rather than the stable thumb hook, as
+ * T3 sets its own thumb color on markdown tables through the same variables. */
+
+:root {
+  /* Channels, for the translucent shades: rgb(var(--nocturne-purple-rgb) / 33%). */
+  --nocturne-canvas-rgb: {{ui.canvas|rgb}};
+  --nocturne-muted-rgb: {{ui.mutedForeground|rgb}};
+  --nocturne-purple-rgb: {{purple|rgb}};
+  --nocturne-pink-rgb: {{pink|rgb}};
+  --nocturne-white-rgb: {{white|rgb}};
+
+  --nocturne-canvas: rgb(var(--nocturne-canvas-rgb));
+  --nocturne-muted: rgb(var(--nocturne-muted-rgb));
+  --nocturne-purple: rgb(var(--nocturne-purple-rgb));
+  --nocturne-pink: rgb(var(--nocturne-pink-rgb));
+  --nocturne-white: rgb(var(--nocturne-white-rgb));
+
+  --nocturne-gradient: linear-gradient(90deg, var(--nocturne-purple), var(--nocturne-pink));
+  /* Vertical lines that fade out at both ends. */
+  --nocturne-fade-purple: linear-gradient(transparent, var(--nocturne-purple) 30%, var(--nocturne-purple) 70%, transparent);
+  --nocturne-fade-muted: linear-gradient(transparent, var(--nocturne-muted) 30%, var(--nocturne-muted) 70%, transparent);
+  --nocturne-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+
+/* ---- Chat --------------------------------------------------------------------------------- */
+
+/* Composer [stable]: a purple-to-pink line on the top edge, faint at rest and full on focus.
+ * The card's outline is its ::after, so the top border gives way to the line. */
+[data-slot="composer-host"]::after {
+  border-top-color: transparent;
+  background: linear-gradient(90deg, transparent 6%, rgb(var(--nocturne-purple-rgb) / 33%) 30%, rgb(var(--nocturne-pink-rgb) / 33%) 70%, transparent 94%) top / 100% 1px no-repeat border-box;
+}
+[data-slot="composer-host"]:focus-within::after {
+  background-image: linear-gradient(90deg, transparent 3%, var(--nocturne-purple) 30%, var(--nocturne-pink) 70%, transparent 97%);
+}
+
+/* Thread history minimap: dim ticks, the turns in view purple to pink, the tick under the
+ * pointer pink. The tick under the pointer is the only one at full width (scale-x-100). */
+[data-testid="timeline-minimap"] [data-minimap-strip] { background-color: rgb(var(--nocturne-muted-rgb) / 25%); }
+[data-testid="timeline-minimap"] [data-minimap-strip]::after { background: var(--nocturne-gradient); }
+[data-testid="timeline-minimap"] [data-minimap-strip][class~="scale-x-100"] { background-color: var(--nocturne-pink); height: 3px; }
+[data-testid="timeline-minimap"] [data-minimap-strip][class~="scale-x-100"]::after { opacity: 0; }
+
+
+/* ---- Popups and scrollbars ---------------------------------------------------------------- */
+
+/* Every glass surface (menus, selects, popovers, hover cards, thread details, toasts): darker
+ * glass with a faint purple bloom and border. T3's blur stays. Menus are also matched by their
+ * [stable] slot, as they are always glass; popovers and tooltips are glass in some variants
+ * only, and dialogs never, so their slots stay out. */
+.dropdown-glass, [data-slot="menu-popup"] {
+  background: radial-gradient(120% 50% at 50% 0%, rgb(var(--nocturne-purple-rgb) / 8%), transparent 70%), rgb(var(--nocturne-canvas-rgb) / 86%);
+  border-color: rgb(var(--nocturne-purple-rgb) / 16%);
+}
+
+/* Thread details card [stable]: usage limit and context bars purple to pink. Warning and
+ * error bars keep T3's colors; they carry other classes. */
+[data-thread-details-card] span[class~="inset-y-0"]:is([class~="bg-foreground/80"], [class~="bg-muted-foreground"]) {
+  background: var(--nocturne-gradient);
+}
+
+/* Scrollbars, through T3's own variables. Its dark values are set under :root.dark. */
+:root, :root.dark {
+  --app-scrollbar-thumb: rgb(var(--nocturne-muted-rgb) / 40%);
+  --app-scrollbar-thumb-hover: var(--nocturne-purple);
+}
+
+
+/* ---- Sidebar: one surface with the chat --------------------------------------------------- */
+
+/* The sidebar takes the canvas color (its color role) and loses its grain texture and the
+ * border to the chat. T3 sets that border in unlayered rules on [data-app-sidebar], one of
+ * them for dark mode, so these selectors match theirs in specificity and win by coming later.
+ * [stable: sidebar, sidebar-inner] */
+[data-slot="sidebar"], [data-slot="sidebar-inner"] { background-image: none; }
+html[data-theme-id] [data-app-sidebar],
+html[data-theme-id].dark [data-app-sidebar] { border-color: transparent; }
+
+/* The resize handle: a faint purple line over the middle half of the window. It appears once
+ * the pointer has rested on the handle for 0.1s, so crossing it on the way to the sidebar
+ * doesn't flash it, and goes away at once. */
+[data-slot="sidebar-rail"]::after {
+  top: 25%;
+  bottom: 25%;
+  width: 1px;
+  background: linear-gradient(transparent, rgb(var(--nocturne-purple-rgb) / 47%) 30%, rgb(var(--nocturne-purple-rgb) / 47%) 70%, transparent);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+[data-slot="sidebar-rail"]:hover::after {
+  opacity: 1;
+  transition: opacity 0.15s ease 0.1s;
+}
+
+/* Working status: rows color it with info-foreground, which turns purple inside the sidebar. */
+[data-slot="sidebar"] {
+  --info-foreground: var(--nocturne-purple);
+  --color-info-foreground: var(--nocturne-purple);
+}
+
+
+/* ---- Sidebar: thread rows ----------------------------------------------------------------- */
+
+/* Thread rows [stable: data-thread-item] come in three layouts:
+ *   folder  threads inside a project
+ *   card    pinned threads
+ *   slim    settled threads
+ * Folder and card rows sit on a rail that runs down the group, with a node per thread. Slim
+ * rows keep their project icon where the rail would be, so they get a short stretch of rail at
+ * their left edge instead. No row gets a fill: the thread you're in is purple with a white
+ * title, and hover is grey. */
+[data-thread-item] :is([data-testid="sidebar-row-folder"], [data-testid="sidebar-row-card"], [data-testid="sidebar-row-slim"]) {
+  background: transparent;
+  box-shadow: none;
+}
+[data-thread-item] [aria-current="page"] { color: var(--nocturne-white); }
+[data-thread-item] [data-sidebar-row] { transition: color 0.2s ease, opacity 0.15s ease; }
+
+/* Card rows are indented to the title column of folder rows (T3's ps-9), so the rail has room
+ * left of their project icon. */
+[data-thread-item] [data-testid="sidebar-row-card"] > div { padding-inline-start: 36px; }
+
+/* The rail. content-visibility: auto implies paint containment, which would clip the rail
+ * where it reaches past the row, so these rows render normally. */
+[data-thread-item]:has([data-testid="sidebar-row-folder"], [data-testid="sidebar-row-card"]) {
+  position: relative;
+  content-visibility: visible;
+}
+[data-thread-item]:has([data-testid="sidebar-row-folder"], [data-testid="sidebar-row-card"])::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 0;
+  bottom: -1px; /* bridges the 1px gap between rows */
+  width: 1px;
+  background: rgb(var(--nocturne-white-rgb) / 8%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* The purple stretch of rail on the thread you're in. It lives on the row's own ::before so it
+ * can fade and grow from the node; a gradient itself can't be animated. */
+[data-thread-item] :is([data-testid="sidebar-row-folder"], [data-testid="sidebar-row-card"])::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 8%;
+  bottom: 8%;
+  width: 1px;
+  background: var(--nocturne-fade-purple);
+  opacity: 0;
+  transform: scaleY(0.2);
+  transition: opacity 0.3s ease, transform 0.4s var(--nocturne-ease);
+  pointer-events: none;
+  z-index: 2;
+}
+[data-thread-item] :is([data-testid="sidebar-row-folder"], [data-testid="sidebar-row-card"])[aria-current="page"]::before {
+  opacity: 1;
+  transform: none;
+}
+
+/* The node: grey on hover, pink with a glow on the thread you're in. It appears quickly and
+ * fades slowly, so sweeping over threads leaves a short trail on the rail. */
+[data-thread-item]:has([data-testid="sidebar-row-folder"], [data-testid="sidebar-row-card"])::after {
+  content: "";
+  position: absolute;
+  left: 15.5px;
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--nocturne-muted);
+  box-shadow: 0 0 0 3px var(--nocturne-canvas);
+  opacity: 0;
+  transform: scale(0.5);
+  pointer-events: none;
+  z-index: 3;
+  transition: transform 0.45s var(--nocturne-ease), opacity 0.45s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+[data-thread-item]:has([data-testid="sidebar-row-folder"], [data-testid="sidebar-row-card"]):hover::after {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.15s ease-out, opacity 0.1s ease-out, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+[data-thread-item]:has(:is([data-testid="sidebar-row-folder"], [data-testid="sidebar-row-card"])[aria-current="page"])::after {
+  opacity: 1;
+  transform: none;
+  background: var(--nocturne-pink);
+  box-shadow: 0 0 0 3px var(--nocturne-canvas), 0 0 10px 2px rgb(var(--nocturne-pink-rgb) / 67%);
+}
+
+/* Slim rows: a short stretch of rail at the left edge, grey on hover, purple when current. */
+[data-thread-item] [data-testid="sidebar-row-slim"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--nocturne-fade-muted);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+[data-thread-item] [data-testid="sidebar-row-slim"]:hover::before { opacity: 1; transition-duration: 0.1s; }
+[data-thread-item] [data-testid="sidebar-row-slim"][aria-current="page"]::before { opacity: 1; background: var(--nocturne-fade-purple); }
+
+
+/* ---- Sidebar: updates --------------------------------------------------------------------- */
+
+/* The update button in the footer, while an update is waiting: a purple icon, no surface. It
+ * has no hook; it is the round footer button that only gets a surface when it has news. */
+[data-slot="sidebar"] button[class~="rounded-full"][class~="bg-sidebar-control-surface"] {
+  background: transparent;
+  color: var(--nocturne-purple);
+}
+[data-slot="sidebar"] button[class~="rounded-full"][class~="bg-sidebar-control-surface"]:hover {
+  background: rgb(var(--nocturne-purple-rgb) / 10%);
+}
+
+/* While an update runs, T3 swaps the button for a capsule (with a status label when the
+ * sidebar is wide). Its icon turns purple and, while it works, a purple ring breathes around
+ * it. Slow and failed runs keep T3's warning and error rings; a run that is done or waiting
+ * on a restart shows a second button (Dismiss, Retry, Later) and stops breathing. */
+[data-slot="sidebar"] div[class~="rounded-full"][class~="bg-sidebar-control-surface"] {
+  background: rgb(var(--nocturne-purple-rgb) / 7%);
+}
+[data-slot="sidebar"] div[class~="rounded-full"][class~="bg-sidebar-control-surface"] > span[class~="size-8"] {
+  color: var(--nocturne-purple);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="sidebar"] div[class~="rounded-full"][class~="bg-sidebar-control-surface"]:not(:has(> button:nth-of-type(2))):not([class~="ring-warning/40"], [class~="ring-destructive/40"]) {
+    animation: nocturne-working 1.8s ease-in-out infinite;
+  }
+}
+@keyframes nocturne-working {
+  0%, 100% { box-shadow: inset 0 0 0 1px rgb(var(--nocturne-purple-rgb) / 20%); }
+  50% { box-shadow: inset 0 0 0 1px rgb(var(--nocturne-purple-rgb) / 67%), 0 0 12px -2px rgb(var(--nocturne-purple-rgb) / 40%); }
+}
+
+
+/* ---- Controls and usage ------------------------------------------------------------------- */
+
+/* The selected segment of every segmented control: usage ranges and metrics, settings. */
+[data-slot="toggle"][data-variant="segmented"][data-pressed] {
+  background: var(--nocturne-purple);
+  color: var(--nocturne-canvas);
+}
+
+/* Usage share bars and their legend squares. T3 sets each as an inline grey,
+ * color-mix(in oklab, var(--foreground) N%, var(--background)), so they are matched by that
+ * whole text (only its usage breakdown writes it), and only !important beats an inline style.
+ *   cost by type:  input 60, cache read 30, cache write 72, output 100, other 44
+ *   cost by speed: standard 34, fast 66, ultrafast 100 */
+[style*="in oklab, var(--foreground) 60%, var(--background)"] { background-color: rgb({{cyan|rgb}} / 60%) !important; }
+[style*="in oklab, var(--foreground) 30%, var(--background)"] { background-color: {{comment}} !important; }
+[style*="in oklab, var(--foreground) 72%, var(--background)"] { background-color: var(--nocturne-purple) !important; }
+[style*="in oklab, var(--foreground) 100%, var(--background)"] { background-color: var(--nocturne-pink) !important; }
+[style*="in oklab, var(--foreground) 44%, var(--background)"] { background-color: {{line}} !important; }
+[style*="in oklab, var(--foreground) 34%, var(--background)"] { background-color: {{comment}} !important; }
+[style*="in oklab, var(--foreground) 66%, var(--background)"] { background-color: var(--nocturne-purple) !important; }
