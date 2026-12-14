@@ -6,8 +6,11 @@
  * sidebar border, which T3 sets in unlayered rules of its own (matched in specificity below),
  * and the usage bars, whose colors T3 sets inline.
  *
- * Selectors marked [stable] are on T3's list of hooks that a test keeps in place. The others
- * rely on markup or class names and may need updating when T3 changes. */
+ * Selectors marked [stable] are on T3's list of hooks that a test keeps in place (checked
+ * against T3 Code 0.1.16 and nightly 0.1.17). The others rely on markup or class names and may
+ * need updating when T3 changes; when one stops matching, its rule does nothing and T3's own
+ * look shows there. Scrollbars go through T3's variables rather than the stable thumb hook, as
+ * T3 sets its own thumb color on markdown tables through the same variables. */
 
 :root {
   /* Channels, for the translucent shades: rgb(var(--nocturne-purple-rgb) / 33%). */
@@ -54,8 +57,10 @@
 /* ---- Popups and scrollbars ---------------------------------------------------------------- */
 
 /* Every glass surface (menus, selects, popovers, hover cards, thread details, toasts): darker
- * glass with a faint purple bloom and border. T3's blur stays. */
-.dropdown-glass {
+ * glass with a faint purple bloom and border. T3's blur stays. Menus are also matched by their
+ * [stable] slot, as they are always glass; popovers and tooltips are glass in some variants
+ * only, and dialogs never, so their slots stay out. */
+.dropdown-glass, [data-slot="menu-popup"] {
   background: radial-gradient(120% 50% at 50% 0%, rgb(var(--nocturne-purple-rgb) / 8%), transparent 70%), rgb(var(--nocturne-canvas-rgb) / 86%);
   border-color: rgb(var(--nocturne-purple-rgb) / 16%);
 }
@@ -257,13 +262,13 @@ html[data-theme-id].dark [data-app-sidebar] { border-color: transparent; }
 
 /* Usage share bars and their legend squares. T3 sets each as an inline grey,
  * color-mix(in oklab, var(--foreground) N%, var(--background)), so they are matched by that
- * text, and only !important beats an inline style.
+ * whole text (only its usage breakdown writes it), and only !important beats an inline style.
  *   cost by type:  input 60, cache read 30, cache write 72, output 100, other 44
  *   cost by speed: standard 34, fast 66, ultrafast 100 */
-[style*="var(--foreground) 60%, var(--background)"] { background-color: rgb({{cyan|rgb}} / 60%) !important; }
-[style*="var(--foreground) 30%, var(--background)"] { background-color: {{comment}} !important; }
-[style*="var(--foreground) 72%, var(--background)"] { background-color: var(--nocturne-purple) !important; }
-[style*="var(--foreground) 100%, var(--background)"] { background-color: var(--nocturne-pink) !important; }
-[style*="var(--foreground) 44%, var(--background)"] { background-color: {{line}} !important; }
-[style*="var(--foreground) 34%, var(--background)"] { background-color: {{comment}} !important; }
-[style*="var(--foreground) 66%, var(--background)"] { background-color: var(--nocturne-purple) !important; }
+[style*="in oklab, var(--foreground) 60%, var(--background)"] { background-color: rgb({{cyan|rgb}} / 60%) !important; }
+[style*="in oklab, var(--foreground) 30%, var(--background)"] { background-color: {{comment}} !important; }
+[style*="in oklab, var(--foreground) 72%, var(--background)"] { background-color: var(--nocturne-purple) !important; }
+[style*="in oklab, var(--foreground) 100%, var(--background)"] { background-color: var(--nocturne-pink) !important; }
+[style*="in oklab, var(--foreground) 44%, var(--background)"] { background-color: {{line}} !important; }
+[style*="in oklab, var(--foreground) 34%, var(--background)"] { background-color: {{comment}} !important; }
+[style*="in oklab, var(--foreground) 66%, var(--background)"] { background-color: var(--nocturne-purple) !important; }

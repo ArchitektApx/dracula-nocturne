@@ -61,7 +61,7 @@ Each level includes the ones before it, and installing a lower level removes the
 | **[Neovim](https://neovim.io)** | <img src="assets/apps/nvim-theme.png" width="380" alt="Neovim with a see-through float"><br><sub>Pierre Dark code, see-through menus</sub> | <img src="assets/apps/nvim-full.png" width="380" alt="the LazyVim dashboard, see-through"><br><sub>LazyVim with it</sub> |
 | **[VS Code](https://code.visualstudio.com)** | <img src="assets/apps/vscode-theme.png" width="380" alt="VS Code"><br><sub>window chrome and Pierre Dark code</sub> | |
 | **[Cursor](https://cursor.com)** | <img src="assets/apps/cursor-theme.png" width="380" alt="Cursor"><br><sub>the VS Code theme</sub> | |
-| **[T3 Code](https://github.com/pingdotgg/t3code)** | <img src="assets/apps/t3code-theme.png" width="380" alt="T3 Code"><br><sub>every role of its theme editor</sub> | <sub>a second theme with CSS: sidebar and chat as one surface, a rail down the threads, purple glass popups (needs a T3 Code whose themes take CSS)</sub> |
+| **[T3 Code](https://github.com/pingdotgg/t3code)** | <img src="assets/apps/t3code-theme.png" width="380" alt="T3 Code"><br><sub>every role of its theme editor</sub> | <sub>a second theme with CSS: sidebar and chat as one surface, a rail down the threads, purple glass popups (needs T3 Code 0.1.10 or later)</sub> |
 
 ### Tools
 
@@ -156,7 +156,7 @@ See-through works as is on macOS and on Windows 11 22H2 or newer. Linux needs Tr
 <details>
 <summary><b>VS Code, Cursor, T3 Code</b></summary>
 
-`install` packs the theme into an extension and installs it with `code` or `cursor`; pick it under **Preferences: Color Theme**. T3 Code won't read a link, so it gets a copy; run `install` again after changing the palette, then pick it in **Settings → Appearance** or with `t3 theme set dracula-nocturne`. At the `look` level it also gets **Dracula Nocturne Look** (`t3 theme set dracula-nocturne-look`), the same colours with theme CSS on top, for a T3 Code whose themes take CSS.
+`install` packs the theme into an extension and installs it with `code` or `cursor`; pick it under **Preferences: Color Theme**. T3 Code won't read a link, so it gets a copy; run `install` again after changing the palette, then pick it in **Settings → Appearance** or with `t3 theme set dracula-nocturne`. At the `look` level it also gets **Dracula Nocturne Look** (`t3 theme set dracula-nocturne-look`), the same colours with theme CSS on top, for T3 Code 0.1.10 or later.
 </details>
 
 <details>

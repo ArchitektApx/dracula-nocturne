@@ -2,7 +2,7 @@
 
 theme: the colours, as the theme dracula-nocturne. look: a second theme, dracula-nocturne-look,
 with the same colours and the theme CSS in theme.css: the sidebar and the chat as one surface,
-a rail down the threads, purple glass popups. It needs a T3 Code whose themes take CSS.
+a rail down the threads, purple glass popups. It needs T3 Code 0.1.10 or later.
 
 T3 Code publishes the themes in <T3CODE_HOME or ~/.t3>/userdata/themes/, and the file name is
 the theme's id. It won't read a link there, so each theme is a copy that install refreshes.
@@ -83,7 +83,7 @@ APP = App(
             lambda: [
                 Copy("t3code/dracula-nocturne-look.json", themes_dir() / "dracula-nocturne-look.json"),
                 Note(
-                    "Dracula Nocturne Look needs a T3 Code whose themes take CSS."
+                    "Dracula Nocturne Look needs T3 Code 0.1.10 or later."
                     " Select it in Settings > Appearance, or: t3 theme set dracula-nocturne-look"
                 ),
             ],
