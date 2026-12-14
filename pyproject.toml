@@ -1,6 +1,6 @@
 [project]
 name = "dracula-nocturne"
-version = "0.1.1"
+version = "0.2.0"
 description = "Dracula on near-black: one palette, themes for terminals, editors, prompts and the browser."
 readme = "README.md"
 license = "MIT"
