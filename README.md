@@ -61,7 +61,7 @@ Each level includes the ones before it, and installing a lower level removes the
 | **[Neovim](https://neovim.io)** | <img src="assets/apps/nvim-theme.png" width="380" alt="Neovim with a see-through float"><br><sub>Pierre Dark code, see-through menus</sub> | <img src="assets/apps/nvim-full.png" width="380" alt="the LazyVim dashboard, see-through"><br><sub>LazyVim with it</sub> |
 | **[VS Code](https://code.visualstudio.com)** | <img src="assets/apps/vscode-theme.png" width="380" alt="VS Code"><br><sub>window chrome and Pierre Dark code</sub> | |
 | **[Cursor](https://cursor.com)** | <img src="assets/apps/cursor-theme.png" width="380" alt="Cursor"><br><sub>the VS Code theme</sub> | |
-| **[T3 Code](https://github.com/pingdotgg/t3code)** | <img src="assets/apps/t3code-theme.png" width="380" alt="T3 Code"><br><sub>every role of its theme editor</sub> | <sub>a second theme with CSS: sidebar and chat as one surface, a rail down the threads, purple glass popups (needs T3 Code 0.1.10 or later)</sub> |
+| **[T3 Code](https://github.com/pingdotgg/t3code)** | <img src="assets/apps/t3code-theme.png" width="380" alt="T3 Code"><br><sub>every role of its theme editor</sub> | <img src="assets/apps/t3code-look.png" width="380" alt="T3 Code with the look theme: the sidebar and chat as one surface, a rail with a glowing node on the open thread"><br><sub>a second theme with CSS: sidebar and chat as one surface, a rail down the threads, purple glass popups (needs T3 Code 0.1.10 or later)</sub> |
 
 ### Tools
 
