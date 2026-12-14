@@ -1,7 +1,8 @@
 """Ghostty. The colours and look it shares with kitty are in nocturne/terminal.py.
 
-theme: the colours, as a Ghostty theme. look: see-through and blurred, a blinking block cursor
-with a trail (templates/shaders), no macOS title bar, padding. full: the Nerd Font.
+theme: the colours, as a Ghostty theme. look: see-through and blurred, a blinking block cursor,
+no macOS title bar, padding. full: the Nerd Font. The cursor trail (templates/shaders) is opt-in,
+in cursor-trail.ghostty, as its shader costs about 1 W.
 """
 
 from __future__ import annotations
@@ -40,16 +41,26 @@ def generate(p: Palette) -> dict[str, str]:
         "unfocused-split-opacity = 0.85",
         "cursor-style = block",
         "cursor-style-blink = true",
-        "custom-shader = shaders/cursor_trail.glsl",  # relative to this file
         "macos-titlebar-style = hidden",
         f"window-padding-x = {PADDING[0]}",
         f"window-padding-y = {PADDING[1]}",
         "window-padding-balance = true",
     ]
+    # Opt-in: Ghostty runs a custom shader on every frame while the window has focus, although
+    # the trail only moves for 0.25s after the cursor does. That keeps the GPU busy at the
+    # display's refresh rate, about 1 W on an M2 Pro. custom-shader-animation = false stops it,
+    # and the trail with it. kitty has a native trail that only draws while the cursor moves.
+    trail = [
+        "# Opt-in, costs about 1 W while Ghostty has focus: the shader runs on every frame.",
+        "# To use it, add to your Ghostty config after the look's config-file line:",
+        "#   config-file = ?<this file>",
+        "custom-shader = shaders/cursor_trail.glsl",  # relative to this file
+    ]
     return {
         "dracula-nocturne": header(p, "Ghostty") + "\n" + "\n".join(theme) + "\n",
         "look.ghostty": header(p, "Ghostty, the look") + "\n" + "\n".join(look) + "\n",
         "full.ghostty": header(p, "Ghostty, the font") + f'\nfont-family = "{FONT}"\n',
+        "cursor-trail.ghostty": header(p, "Ghostty, the cursor trail") + "\n" + "\n".join(trail) + "\n",
     }
 
 
@@ -90,7 +101,7 @@ APP = App(
             ],
         ),
         Level.LOOK: Tier(
-            "see-through with blur, a blinking cursor with a trail, no macOS title bar, padding",
+            "see-through with blur, a blinking cursor, no macOS title bar, padding",
             lambda: [include("look.ghostty")],
         ),
         Level.FULL: Tier(f"the {FONT} font", lambda: [include("full.ghostty")]),

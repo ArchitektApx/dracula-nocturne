@@ -224,6 +224,13 @@ def test_ghostty_and_kitty_share_the_look(files: dict[str, str]):
     assert files["ghostty/full.ghostty"].split("font-family = ")[1].strip('"\n') in files["kitty/full.conf"]
 
 
+def test_ghostty_cursor_trail_is_opt_in(files: dict[str, str]):
+    # the shader runs on every frame while Ghostty has focus (about 1 W), so the look leaves it out
+    assert "custom-shader" not in files["ghostty/look.ghostty"]
+    shader = files["ghostty/cursor-trail.ghostty"].split("\ncustom-shader = ")[1].strip()
+    assert (paths.THEMES / "ghostty" / shader).exists()
+
+
 def test_the_readme_counts_every_app():
     readme = (paths.ROOT / "README.md").read_text(encoding="utf-8")
     badge = re.search(r"badge/apps-(\d+)-", readme)
