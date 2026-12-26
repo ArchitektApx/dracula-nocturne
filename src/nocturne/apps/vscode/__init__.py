@@ -309,7 +309,7 @@ def generate(p: Palette) -> dict[str, str]:
         "name": NAME,
         "displayName": p.name,
         "description": "Dracula on near-black, generated from palette.toml",
-        "version": "0.2.0",
+        "version": "0.2.1",
         "publisher": PUBLISHER,
         "license": "MIT",
         "repository": {"type": "git", "url": "https://github.com/ArchitektApx/dracula-nocturne"},
