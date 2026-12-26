@@ -7,7 +7,7 @@
  * and the usage bars, whose colors T3 sets inline.
  *
  * Selectors marked [stable] are on T3's list of hooks that a test keeps in place (checked
- * against T3 Code 0.1.16 and nightly 0.1.17). The others rely on markup or class names and may
+ * against T3 Code 0.1.17 and nightly 0.1.19). The others rely on markup or class names and may
  * need updating when T3 changes; when one stops matching, its rule does nothing and T3's own
  * look shows there. Scrollbars go through T3's variables rather than the stable thumb hook, as
  * T3 sets its own thumb color on markdown tables through the same variables. */
@@ -47,11 +47,12 @@
 }
 
 /* Thread history minimap: dim ticks, the turns in view purple to pink, the tick under the
- * pointer pink. The tick under the pointer is the only one at full width (scale-x-100). */
-[data-testid="timeline-minimap"] [data-minimap-strip] { background-color: rgb(var(--nocturne-muted-rgb) / 25%); }
-[data-testid="timeline-minimap"] [data-minimap-strip]::after { background: var(--nocturne-gradient); }
-[data-testid="timeline-minimap"] [data-minimap-strip][class~="scale-x-100"] { background-color: var(--nocturne-pink); height: 3px; }
-[data-testid="timeline-minimap"] [data-minimap-strip][class~="scale-x-100"]::after { opacity: 0; }
+ * pointer pink. The tick under the pointer is the only one at full width (scale-x-100). The
+ * ticks are matched on their own, as nightly 0.1.19 moved them out of timeline-minimap. */
+[data-minimap-strip] { background-color: rgb(var(--nocturne-muted-rgb) / 25%); }
+[data-minimap-strip]::after { background: var(--nocturne-gradient); }
+[data-minimap-strip][class~="scale-x-100"] { background-color: var(--nocturne-pink); height: 3px; }
+[data-minimap-strip][class~="scale-x-100"]::after { opacity: 0; }
 
 
 /* ---- Popups and scrollbars ---------------------------------------------------------------- */
